@@ -1,0 +1,137 @@
+{
+  "scenarioId": "irrigation-quota-sync-case-a",
+  "capturedAt": "2026-11-30T10:00:00.000Z",
+  "description": "联合灌区网关资料包的本地合成消息，结论需由项目运行时产生。",
+  "devices": [
+    {
+      "id": "irrigation-quota-sync-dev-01",
+      "kind": "field_gateway",
+      "hardwareEpoch": "hw-1",
+      "registeredAt": "2026-11-29T08:00:00.000Z"
+    },
+    {
+      "id": "irrigation-quota-sync-dev-02",
+      "kind": "field_gateway",
+      "hardwareEpoch": "hw-2",
+      "registeredAt": "2026-11-29T08:05:00.000Z"
+    }
+  ],
+  "policies": [
+    {
+      "policyId": "irrigation-quota-sync-policy-a",
+      "version": "v1",
+      "kind": "water_entitlement",
+      "issuedAt": "2026-11-30T08:00:00.000Z",
+      "target": "group-a",
+      "payload": {
+        "mode": "normal",
+        "limit": 40
+      }
+    },
+    {
+      "policyId": "irrigation-quota-sync-policy-b",
+      "version": "v2",
+      "kind": "pump_capacity",
+      "issuedAt": "2026-11-30T08:30:00.000Z",
+      "target": "group-a",
+      "payload": {
+        "mode": "restricted",
+        "limit": 28
+      }
+    },
+    {
+      "policyId": "irrigation-quota-sync-policy-c",
+      "version": "v1",
+      "kind": "emergency_stop",
+      "issuedAt": "2026-11-30T08:45:00.000Z",
+      "target": "device-01",
+      "payload": {
+        "reason": "synthetic-boundary"
+      }
+    }
+  ],
+  "events": [
+    {
+      "eventId": "evt-001",
+      "messageId": "msg-001",
+      "deviceId": "irrigation-quota-sync-dev-01",
+      "type": "schedule_reserved",
+      "sequence": 1,
+      "observedAt": "2026-11-30T08:10:00.000Z",
+      "receivedAt": "2026-11-30T08:10:03.000Z",
+      "payload": {
+        "actor": "alpha",
+        "policyVersion": "v1"
+      }
+    },
+    {
+      "eventId": "evt-002",
+      "messageId": "msg-002",
+      "deviceId": "irrigation-quota-sync-dev-01",
+      "type": "valve_opened",
+      "sequence": 2,
+      "observedAt": "2026-11-30T08:20:00.000Z",
+      "receivedAt": "2026-11-30T09:05:00.000Z",
+      "payload": {
+        "value": 18,
+        "unit": "synthetic"
+      }
+    },
+    {
+      "eventId": "evt-003",
+      "messageId": "msg-003",
+      "deviceId": "irrigation-quota-sync-dev-02",
+      "type": "flow_increment",
+      "sequence": 1,
+      "observedAt": "2026-11-30T08:35:00.000Z",
+      "receivedAt": "2026-11-30T08:35:02.000Z",
+      "payload": {
+        "policyVersion": "v2",
+        "result": "observed"
+      }
+    },
+    {
+      "eventId": "evt-004",
+      "messageId": "msg-002",
+      "deviceId": "irrigation-quota-sync-dev-01",
+      "type": "valve_opened",
+      "sequence": 2,
+      "observedAt": "2026-11-30T08:20:00.000Z",
+      "receivedAt": "2026-11-30T09:07:00.000Z",
+      "payload": {
+        "value": 18,
+        "unit": "synthetic",
+        "forwardedBy": "relay-b"
+      }
+    },
+    {
+      "eventId": "evt-005",
+      "messageId": "msg-005",
+      "deviceId": "irrigation-quota-sync-dev-02",
+      "type": "meter_replaced",
+      "sequence": 2,
+      "observedAt": "2026-11-30T08:50:00.000Z",
+      "receivedAt": "2026-11-30T08:50:05.000Z",
+      "payload": {
+        "reason": "synthetic-transition"
+      }
+    },
+    {
+      "eventId": "evt-006",
+      "messageId": "msg-006",
+      "deviceId": "irrigation-quota-sync-dev-01",
+      "type": "gateway_reconnected",
+      "sequence": 3,
+      "observedAt": "2026-11-30T09:00:00.000Z",
+      "receivedAt": "2026-11-30T09:10:00.000Z",
+      "payload": {
+        "state": "reported",
+        "policyVersion": "v1"
+      }
+    }
+  ],
+  "contractNotes": [
+    "流量增量以计量代际解释；多个网关可共享同一泵站。",
+    "所有标识、时间、数值和事件均为本地合成资料。"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "cc-irrigation-quota-sync",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "validate": "node src/validate-fixture.mjs fixtures/scenario.json",
+    "test": "node --test"
+  }
+}
