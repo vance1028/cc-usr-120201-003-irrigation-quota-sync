@@ -1,0 +1,155 @@
+{
+  "format": "irrigation-pack/v1",
+  "scenarioId": "coop-qingxi-case-a",
+  "title": "青溪联合灌溉合作社 · 冬灌对账案例 A",
+  "description": "山区断网、多网关共享东山泵站、换表/重复/乱序/跨日事件、墒情变化与地块转交的完整办理素材；办理脚本见 scripts/demo.mjs。",
+  "clock": "2026-11-30T08:00:00.000Z",
+  "capturedAt": "2026-11-30T10:00:00.000Z",
+  "config": {
+    "moisturePausePct": 72,
+    "moistureFreshHours": 36,
+    "unit": "m3"
+  },
+  "coop": {
+    "id": "coop-qingxi",
+    "name": "青溪联合灌溉合作社",
+    "region": "青溪山区灌区"
+  },
+  "season": {
+    "id": "2026-winter",
+    "name": "2026年冬灌季",
+    "start": "2026-11-20T00:00:00.000Z",
+    "end": "2026-12-20T23:59:59.000Z"
+  },
+  "groups": [
+    {
+      "id": "group-a",
+      "name": "河东片区",
+      "farmerIds": ["F-ALPHA"],
+      "stationIds": ["PS-01"]
+    },
+    {
+      "id": "group-b",
+      "name": "河西片区",
+      "farmerIds": ["F-BETA"],
+      "stationIds": ["PS-01"]
+    }
+  ],
+  "farmers": [
+    { "id": "F-ALPHA", "name": "阿力木", "group": "group-a", "contact": "合成资料-无真实信息" },
+    { "id": "F-BETA", "name": "古丽", "group": "group-b", "contact": "合成资料-无真实信息" }
+  ],
+  "plots": [
+    {
+      "id": "P-01",
+      "name": "河东一号地",
+      "farmerId": "F-ALPHA",
+      "areaMu": 12.5,
+      "crop": "冬小麦",
+      "soilType": "壤土",
+      "valves": [
+        { "id": "V-01", "name": "河东一号地进水阀", "gatewayId": "GW-01", "meterId": "M-01", "flowRateM3h": 18, "baselineReadingM3": 0 }
+      ]
+    },
+    {
+      "id": "P-02",
+      "name": "河东二号地",
+      "farmerId": "F-ALPHA",
+      "areaMu": 8.0,
+      "crop": "冬小麦",
+      "soilType": "沙壤土",
+      "valves": [
+        { "id": "V-02", "name": "河东二号地进水阀", "gatewayId": "GW-01", "meterId": "M-02", "flowRateM3h": 12, "baselineReadingM3": 0 }
+      ]
+    },
+    {
+      "id": "P-03",
+      "name": "河西三号地",
+      "farmerId": "F-BETA",
+      "areaMu": 10.0,
+      "crop": "越冬返青麦",
+      "soilType": "黏土",
+      "valves": [
+        { "id": "V-03", "name": "河西三号地进水阀", "gatewayId": "GW-02", "meterId": "M-03", "flowRateM3h": 18, "baselineReadingM3": 0 }
+      ]
+    }
+  ],
+  "gateways": [
+    {
+      "id": "GW-01",
+      "name": "河东阀井网关-01",
+      "kind": "field_gateway",
+      "deviceId": "irrigation-quota-sync-dev-01",
+      "hardwareEpoch": "hw-1",
+      "registeredAt": "2026-11-29T08:00:00.000Z",
+      "pumpStationId": "PS-01",
+      "policyTargets": ["device-01"],
+      "online": true
+    },
+    {
+      "id": "GW-02",
+      "name": "河西阀井网关-02",
+      "kind": "field_gateway",
+      "deviceId": "irrigation-quota-sync-dev-02",
+      "hardwareEpoch": "hw-2",
+      "registeredAt": "2026-11-29T08:05:00.000Z",
+      "pumpStationId": "PS-01",
+      "online": true
+    }
+  ],
+  "pumpStations": [
+    {
+      "id": "PS-01",
+      "name": "东山泵站",
+      "location": "青溪河东/河西共用",
+      "capacityM3PerHour": 40,
+      "gatewayIds": ["GW-01", "GW-02"]
+    }
+  ],
+  "entitlements": [
+    {
+      "id": "ENT-A-P1",
+      "farmerId": "F-ALPHA",
+      "plotId": "P-01",
+      "seasonId": "2026-winter",
+      "quotaM3": 40,
+      "validFrom": "2026-11-29T00:00:00.000Z",
+      "validTo": "2026-12-31T23:59:59.000Z",
+      "sourcePolicyId": "irrigation-quota-sync-policy-a",
+      "note": "按灌季+地块生效的农户额度"
+    },
+    {
+      "id": "ENT-A-P2",
+      "farmerId": "F-ALPHA",
+      "plotId": "P-02",
+      "seasonId": "2026-winter",
+      "quotaM3": 20,
+      "validFrom": "2026-11-29T00:00:00.000Z",
+      "validTo": "2026-12-31T23:59:59.000Z",
+      "sourcePolicyId": "irrigation-quota-sync-policy-a"
+    },
+    {
+      "id": "ENT-B-P3",
+      "farmerId": "F-BETA",
+      "plotId": "P-03",
+      "seasonId": "2026-winter",
+      "quotaM3": 30,
+      "validFrom": "2026-11-29T00:00:00.000Z",
+      "validTo": "2026-12-31T23:59:59.000Z"
+    }
+  ],
+  "soilObservations": [
+    { "id": "SO-A1-0700", "plotId": "P-01", "at": "2026-11-30T07:00:00.000Z", "moisturePct": 38, "source": "soil-probe-01" },
+    { "id": "SO-A2-0700", "plotId": "P-02", "at": "2026-11-30T07:00:00.000Z", "moisturePct": 41, "source": "soil-probe-02" },
+    { "id": "SO-A3-0700", "plotId": "P-03", "at": "2026-11-30T07:00:00.000Z", "moisturePct": 45, "source": "soil-probe-03" }
+  ],
+  "transfers": [],
+  "arrangements": [],
+  "policies": [],
+  "events": [],
+  "notes": [
+    "本包是案例 A 的主数据资料；完整时间线由 src/irrigation/case-a-story.mjs 以办理动作+设备事件驱动，npm run demo 可复现。",
+    "策略与契约事件复用 fixtures/scenario.json 中已验证的消息契约（eventId/messageId/observedAt/receivedAt 语义）。",
+    "所有标识、时间、数值均为本地合成资料。"
+  ]
+}

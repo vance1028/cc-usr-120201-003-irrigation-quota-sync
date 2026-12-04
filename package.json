@@ -1,13 +1,23 @@
 {
   "name": "cc-irrigation-quota-sync",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "type": "module",
+  "description": "合作社田间网关用水资格、共享水量安排、阀门配置与实际流量对账的完整办理项目（零第三方依赖，Node.js >= 20）",
   "engines": {
     "node": ">=20"
   },
+  "bin": {
+    "irrigation": "src/cli.mjs"
+  },
   "scripts": {
     "validate": "node src/validate-fixture.mjs fixtures/scenario.json",
+    "validate:pack:a": "node src/validate-pack.mjs fixtures/packs/coop-qingxi.json",
+    "validate:pack:b": "node src/validate-pack.mjs fixtures/packs/coop-beishan.json",
+    "demo": "node scripts/demo.mjs",
+    "pack": "node scripts/run-pack.mjs",
+    "cli": "node src/cli.mjs",
     "test": "node --test"
-  }
+  },
+  "license": "MIT"
 }

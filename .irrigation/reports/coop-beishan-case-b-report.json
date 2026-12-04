@@ -1,0 +1,1119 @@
+{
+  "scenarioId": "coop-beishan-case-b",
+  "title": "北岭联合灌溉合作社 · 春灌离线冲突与换户案例 B",
+  "description": "另一份完全独立的合作社/地块/泵站/事件资料：两台离线网关共享北岭泵站，限流策略降级后三方叠加超能力；墒情偏高、取消未达、本地急停、换表代际、跨日重复与地块转交同时出现。可由 scripts/run-pack.mjs 或 CLI run 直接运行。",
+  "asOfIso": "2027-03-16T08:30:00.000Z",
+  "coop": {
+    "id": "coop-beishan",
+    "name": "北岭联合灌溉合作社",
+    "region": "北岭春灌片区"
+  },
+  "season": {
+    "id": "2027-spring",
+    "name": "2027年春灌季",
+    "start": "2027-03-01T00:00:00.000Z",
+    "end": "2027-04-30T23:59:59.000Z"
+  },
+  "summary": {
+    "plotsTotal": 3,
+    "plotsIrrigable": 0,
+    "plotsSuspended": 3,
+    "gatewaysOnline": 2,
+    "gatewaysOffline": 0,
+    "conflictsOpen": 1,
+    "conflictsMitigated": 0,
+    "pendingOpen": 3,
+    "issues": 4,
+    "water": {
+      "quotaMilli": 90000,
+      "usedMilli": 21600,
+      "reservedMilli": 0,
+      "releasedMilli": 22400,
+      "unconfirmedMilli": 1500,
+      "unattributedUnconfirmedMilli": 3000
+    }
+  },
+  "plots": [
+    {
+      "plotId": "B-P1",
+      "plotName": "西坡一号地",
+      "areaMu": 9.6,
+      "crop": "春小麦",
+      "holderId": "B-F01",
+      "holderName": "马秀莲",
+      "irrigable": false,
+      "verdict": "暂停",
+      "checks": [
+        {
+          "level": "info",
+          "code": "HOLDER",
+          "message": "当前农户：马秀莲（B-F01）；转交历史 0 次",
+          "refs": {}
+        },
+        {
+          "level": "info",
+          "code": "QUOTA_OK",
+          "message": "额度 B-ENT1：配额 30 m³，已实际使用 10.6 m³，在预留 0 m³，累计释放 1.4 m³，待确认 0 m³，可用 19.4 m³",
+          "refs": {}
+        },
+        {
+          "level": "info",
+          "code": "MOISTURE_OK",
+          "message": "最新土壤含水 55%（2027-03-15 18:00:00 UTC）< 暂停阈值 70%，墒情允许灌溉",
+          "refs": {}
+        },
+        {
+          "level": "block",
+          "code": "PUMP_CONFLICT_RESTRICTION",
+          "message": "共享泵站 北岭泵站 存在未缓解超能力冲突 CF-B-PS1-20270315T081000000Z：保留冲突来源并限制后续安排",
+          "refs": {}
+        }
+      ],
+      "blockers": [
+        {
+          "level": "block",
+          "code": "PUMP_CONFLICT_RESTRICTION",
+          "message": "共享泵站 北岭泵站 存在未缓解超能力冲突 CF-B-PS1-20270315T081000000Z：保留冲突来源并限制后续安排",
+          "refs": {}
+        }
+      ],
+      "warnings": [],
+      "entitlement": {
+        "id": "B-ENT1",
+        "quotaM3": 30,
+        "ledger": {
+          "quotaMilli": 30000,
+          "usedMilli": 10600,
+          "reservedMilli": 0,
+          "releasedMilli": 1400,
+          "unconfirmedMilli": 0,
+          "availableMilli": 19400,
+          "overbookedMilli": 0,
+          "arrangementIds": [
+            "B-ARR1"
+          ]
+        }
+      },
+      "moisture": {
+        "at": "2027-03-15T18:00:00.000Z",
+        "moisturePct": 55,
+        "source": "probe-b1"
+      },
+      "valves": [
+        {
+          "valveId": "B-V1",
+          "plotId": "B-P1",
+          "gatewayId": "B-GW1",
+          "observedState": "closed",
+          "observedAt": "2027-03-15T08:40:00.000Z",
+          "observedMessageId": "B-MSG-V1-CLOSE",
+          "expectedState": "closed",
+          "expectedReason": "当前没有生效安排",
+          "expectedArrangementId": null,
+          "estopId": null,
+          "alignment": "aligned",
+          "factsCount": 2
+        }
+      ],
+      "stationIds": [
+        "B-PS1"
+      ],
+      "pendingCount": 0,
+      "pending": []
+    },
+    {
+      "plotId": "B-P2",
+      "plotName": "西坡二号地",
+      "areaMu": 7.2,
+      "crop": "春玉米",
+      "holderId": "B-F02",
+      "holderName": "李建国",
+      "irrigable": false,
+      "verdict": "暂停",
+      "checks": [
+        {
+          "level": "info",
+          "code": "HOLDER",
+          "message": "当前农户：李建国（B-F02）；转交历史 1 次",
+          "refs": {}
+        },
+        {
+          "level": "info",
+          "code": "QUOTA_OK",
+          "message": "额度 B-ENT4：配额 16 m³，已实际使用 0 m³，在预留 0 m³，累计释放 0 m³，待确认 0 m³，可用 16 m³",
+          "refs": {}
+        },
+        {
+          "level": "block",
+          "code": "MOISTURE_HIGH",
+          "message": "最新土壤含水 81%（2027-03-15 06:30:00 UTC，来源 probe-b2）≥ 暂停阈值 70%：未开始安排应改期/调减，不得新开",
+          "refs": {}
+        },
+        {
+          "level": "block",
+          "code": "PUMP_CONFLICT_RESTRICTION",
+          "message": "共享泵站 北岭泵站 存在未缓解超能力冲突 CF-B-PS1-20270315T081000000Z：保留冲突来源并限制后续安排",
+          "refs": {}
+        }
+      ],
+      "blockers": [
+        {
+          "level": "block",
+          "code": "MOISTURE_HIGH",
+          "message": "最新土壤含水 81%（2027-03-15 06:30:00 UTC，来源 probe-b2）≥ 暂停阈值 70%：未开始安排应改期/调减，不得新开",
+          "refs": {}
+        },
+        {
+          "level": "block",
+          "code": "PUMP_CONFLICT_RESTRICTION",
+          "message": "共享泵站 北岭泵站 存在未缓解超能力冲突 CF-B-PS1-20270315T081000000Z：保留冲突来源并限制后续安排",
+          "refs": {}
+        }
+      ],
+      "warnings": [],
+      "entitlement": {
+        "id": "B-ENT4",
+        "quotaM3": 16,
+        "ledger": {
+          "quotaMilli": 16000,
+          "usedMilli": 0,
+          "reservedMilli": 0,
+          "releasedMilli": 0,
+          "unconfirmedMilli": 0,
+          "availableMilli": 16000,
+          "overbookedMilli": 0,
+          "arrangementIds": []
+        }
+      },
+      "moisture": {
+        "at": "2027-03-15T06:30:00.000Z",
+        "moisturePct": 81,
+        "source": "probe-b2"
+      },
+      "valves": [
+        {
+          "valveId": "B-V2",
+          "plotId": "B-P2",
+          "gatewayId": "B-GW1",
+          "observedState": "closed",
+          "observedAt": "2027-03-15T08:50:00.000Z",
+          "observedMessageId": "B-MSG-V2-CLOSE",
+          "expectedState": "closed",
+          "expectedReason": "当前没有生效安排",
+          "expectedArrangementId": null,
+          "estopId": null,
+          "alignment": "aligned",
+          "factsCount": 2
+        }
+      ],
+      "stationIds": [
+        "B-PS1"
+      ],
+      "pendingCount": 0,
+      "pending": []
+    },
+    {
+      "plotId": "B-P3",
+      "plotName": "东坡三号地",
+      "areaMu": 11,
+      "crop": "春小麦",
+      "holderId": "B-F02",
+      "holderName": "李建国",
+      "irrigable": false,
+      "verdict": "暂停",
+      "checks": [
+        {
+          "level": "info",
+          "code": "HOLDER",
+          "message": "当前农户：李建国（B-F02）；转交历史 0 次",
+          "refs": {}
+        },
+        {
+          "level": "info",
+          "code": "QUOTA_OK",
+          "message": "额度 B-ENT3：配额 26 m³，已实际使用 6 m³，在预留 0 m³，累计释放 12 m³，待确认 1.5 m³，可用 20 m³",
+          "refs": {}
+        },
+        {
+          "level": "block",
+          "code": "MOISTURE_HIGH",
+          "message": "最新土壤含水 79%（2027-03-15 07:20:00 UTC，来源 field-phone）≥ 暂停阈值 70%：未开始安排应改期/调减，不得新开",
+          "refs": {}
+        },
+        {
+          "level": "block",
+          "code": "PUMP_CONFLICT_RESTRICTION",
+          "message": "共享泵站 北岭泵站 存在未缓解超能力冲突 CF-B-PS1-20270315T081000000Z：保留冲突来源并限制后续安排",
+          "refs": {}
+        },
+        {
+          "level": "warn",
+          "code": "PENDING_FACTS",
+          "message": "2 项事实等待现场确认：MISSING_FLOW_AMOUNT、FLOW_OUTSIDE_SESSION",
+          "refs": {}
+        }
+      ],
+      "blockers": [
+        {
+          "level": "block",
+          "code": "MOISTURE_HIGH",
+          "message": "最新土壤含水 79%（2027-03-15 07:20:00 UTC，来源 field-phone）≥ 暂停阈值 70%：未开始安排应改期/调减，不得新开",
+          "refs": {}
+        },
+        {
+          "level": "block",
+          "code": "PUMP_CONFLICT_RESTRICTION",
+          "message": "共享泵站 北岭泵站 存在未缓解超能力冲突 CF-B-PS1-20270315T081000000Z：保留冲突来源并限制后续安排",
+          "refs": {}
+        }
+      ],
+      "warnings": [
+        {
+          "level": "warn",
+          "code": "PENDING_FACTS",
+          "message": "2 项事实等待现场确认：MISSING_FLOW_AMOUNT、FLOW_OUTSIDE_SESSION",
+          "refs": {}
+        }
+      ],
+      "entitlement": {
+        "id": "B-ENT3",
+        "quotaM3": 26,
+        "ledger": {
+          "quotaMilli": 26000,
+          "usedMilli": 6000,
+          "reservedMilli": 0,
+          "releasedMilli": 12000,
+          "unconfirmedMilli": 1500,
+          "availableMilli": 20000,
+          "overbookedMilli": 0,
+          "arrangementIds": [
+            "B-ARR3"
+          ]
+        }
+      },
+      "moisture": {
+        "at": "2027-03-15T07:20:00.000Z",
+        "moisturePct": 79,
+        "source": "field-phone"
+      },
+      "valves": [
+        {
+          "valveId": "B-V3",
+          "plotId": "B-P3",
+          "gatewayId": "B-GW2",
+          "observedState": "closed",
+          "observedAt": "2027-03-15T08:42:05.000Z",
+          "observedMessageId": "B-MSG-V3-CLOSE",
+          "expectedState": "closed",
+          "expectedReason": "当前没有生效安排",
+          "expectedArrangementId": null,
+          "estopId": null,
+          "alignment": "aligned",
+          "factsCount": 2
+        }
+      ],
+      "stationIds": [
+        "B-PS1"
+      ],
+      "pendingCount": 2,
+      "pending": [
+        {
+          "id": "PEND-AMOUNT-MSG_B_MSG_M3_NOAMT",
+          "code": "MISSING_FLOW_AMOUNT",
+          "question": "流量增量消息未携带可结算水量",
+          "severity": "medium"
+        },
+        {
+          "id": "PEND-FLOW-UA-MSG_B_MSG_M3_G2_1",
+          "code": "FLOW_OUTSIDE_SESSION",
+          "question": "流量发生在阀门 B-V3 任何已核对开合会话之外（可能是迟到脉冲或未记录用水）",
+          "severity": "medium"
+        }
+      ]
+    }
+  ],
+  "entitlements": [
+    {
+      "id": "B-ENT1",
+      "farmerId": "B-F01",
+      "plotId": "B-P1",
+      "seasonId": "2027-spring",
+      "quotaM3": 30,
+      "validFrom": "2027-03-01T00:00:00.000Z",
+      "validTo": "2027-04-30T23:59:59.000Z",
+      "ledger": {
+        "quotaMilli": 30000,
+        "usedMilli": 10600,
+        "reservedMilli": 0,
+        "releasedMilli": 1400,
+        "unconfirmedMilli": 0,
+        "availableMilli": 19400,
+        "overbookedMilli": 0,
+        "arrangementIds": [
+          "B-ARR1"
+        ]
+      },
+      "farmerName": "马秀莲",
+      "plotName": "西坡一号地"
+    },
+    {
+      "id": "B-ENT2",
+      "farmerId": "B-F01",
+      "plotId": "B-P2",
+      "seasonId": "2027-spring",
+      "quotaM3": 18,
+      "validFrom": "2027-03-01T00:00:00.000Z",
+      "validTo": "2027-04-30T23:59:59.000Z",
+      "ledger": {
+        "quotaMilli": 18000,
+        "usedMilli": 5000,
+        "reservedMilli": 0,
+        "releasedMilli": 9000,
+        "unconfirmedMilli": 0,
+        "availableMilli": 13000,
+        "overbookedMilli": 0,
+        "arrangementIds": [
+          "B-ARR2",
+          "B-ARR5"
+        ]
+      },
+      "closedAtTransfer": "2027-03-15T09:30:00.000Z",
+      "transferId": "B-TRF-1",
+      "farmerName": "马秀莲",
+      "plotName": "西坡二号地"
+    },
+    {
+      "id": "B-ENT3",
+      "farmerId": "B-F02",
+      "plotId": "B-P3",
+      "seasonId": "2027-spring",
+      "quotaM3": 26,
+      "validFrom": "2027-03-01T00:00:00.000Z",
+      "validTo": "2027-04-30T23:59:59.000Z",
+      "ledger": {
+        "quotaMilli": 26000,
+        "usedMilli": 6000,
+        "reservedMilli": 0,
+        "releasedMilli": 12000,
+        "unconfirmedMilli": 1500,
+        "availableMilli": 20000,
+        "overbookedMilli": 0,
+        "arrangementIds": [
+          "B-ARR3"
+        ]
+      },
+      "farmerName": "李建国",
+      "plotName": "东坡三号地"
+    },
+    {
+      "id": "B-ENT4",
+      "farmerId": "B-F02",
+      "plotId": "B-P2",
+      "seasonId": "2027-spring",
+      "quotaM3": 16,
+      "validFrom": "2027-03-15T09:00:00.000Z",
+      "validTo": "2027-04-30T23:59:59.000Z",
+      "note": "地块转交后新农户额度",
+      "ledger": {
+        "quotaMilli": 16000,
+        "usedMilli": 0,
+        "reservedMilli": 0,
+        "releasedMilli": 0,
+        "unconfirmedMilli": 0,
+        "availableMilli": 16000,
+        "overbookedMilli": 0,
+        "arrangementIds": []
+      },
+      "farmerName": "李建国",
+      "plotName": "西坡二号地"
+    }
+  ],
+  "arrangements": [
+    {
+      "id": "B-ARR1",
+      "farmerId": "B-F01",
+      "plotId": "B-P1",
+      "valveId": "B-V1",
+      "gatewayId": "B-GW1",
+      "pumpStationId": "B-PS1",
+      "entitlementId": "B-ENT1",
+      "commandId": "CMD-B-ARR1",
+      "plannedM3": 12,
+      "minCompletionM3": 6,
+      "windowStart": "2027-03-15T08:00:00.000Z",
+      "windowEnd": "2027-03-15T08:40:00.000Z",
+      "status": "dispatched",
+      "createdAt": "2027-03-14T16:10:00.000Z",
+      "createdBy": "调度员-阿依古丽",
+      "dispatch": {
+        "state": "dispatched",
+        "at": "2027-03-14T16:10:00.000Z",
+        "deliveredAt": "2027-03-14T16:10:00.000Z"
+      },
+      "revokeDelivery": null,
+      "derived": {
+        "phase": "completed",
+        "started": true,
+        "startedAtIso": "2027-03-15T08:00:00.000Z",
+        "endedAtIso": "2027-03-15T08:40:00.000Z",
+        "usedMilli": 10600,
+        "reservedMilli": 0,
+        "releasedMilli": 1400,
+        "unconfirmedLinkedMilli": 0,
+        "unconfirmedFactCount": 0,
+        "protectedRemainingMilli": 0,
+        "minCompletionMilli": 6000,
+        "sessionIds": [
+          "S-B-V1-MSG_B_MSG_V1_OPEN"
+        ],
+        "factIds": [
+          "MSG:B-MSG-M1-R1",
+          "MSG:B-MSG-M1-R2",
+          "MSG:B-MSG-M1-R3",
+          "MSG:B-MSG-M1-R4"
+        ],
+        "receipts": [],
+        "skippedByEstop": false,
+        "closeReasons": [
+          "schedule-end"
+        ],
+        "estopClosed": false,
+        "executedAfterTerminal": false,
+        "overPlanMilli": 0
+      },
+      "farmerName": "马秀莲",
+      "plotName": "西坡一号地"
+    },
+    {
+      "id": "B-ARR2",
+      "farmerId": "B-F01",
+      "plotId": "B-P2",
+      "valveId": "B-V2",
+      "gatewayId": "B-GW1",
+      "pumpStationId": "B-PS1",
+      "entitlementId": "B-ENT2",
+      "commandId": "CMD-B-ARR2",
+      "plannedM3": 8,
+      "minCompletionM3": 4,
+      "windowStart": "2027-03-15T08:20:00.000Z",
+      "windowEnd": "2027-03-15T08:50:00.000Z",
+      "status": "dispatched",
+      "createdAt": "2027-03-14T16:12:00.000Z",
+      "createdBy": "调度员-阿依古丽",
+      "dispatch": {
+        "state": "dispatched",
+        "at": "2027-03-14T16:12:00.000Z",
+        "deliveredAt": "2027-03-14T16:12:00.000Z"
+      },
+      "revokeDelivery": null,
+      "derived": {
+        "phase": "completed",
+        "started": true,
+        "startedAtIso": "2027-03-15T08:20:00.000Z",
+        "endedAtIso": "2027-03-15T08:50:00.000Z",
+        "usedMilli": 5000,
+        "reservedMilli": 0,
+        "releasedMilli": 3000,
+        "unconfirmedLinkedMilli": 0,
+        "unconfirmedFactCount": 0,
+        "protectedRemainingMilli": 0,
+        "minCompletionMilli": 4000,
+        "sessionIds": [
+          "S-B-V2-MSG_B_MSG_V2_OPEN"
+        ],
+        "factIds": [
+          "MSG:B-MSG-M2-1",
+          "MSG:B-MSG-M2-2",
+          "MSG:B-MSG-M2-3",
+          "MSG:B-MSG-M2-4",
+          "MSG:B-MSG-M2-5"
+        ],
+        "receipts": [],
+        "skippedByEstop": false,
+        "closeReasons": [
+          "schedule-end"
+        ],
+        "estopClosed": false,
+        "executedAfterTerminal": false,
+        "overPlanMilli": 0
+      },
+      "transferProtected": true,
+      "transferId": "B-TRF-1",
+      "farmerName": "马秀莲",
+      "plotName": "西坡二号地"
+    },
+    {
+      "id": "B-ARR3",
+      "farmerId": "B-F02",
+      "plotId": "B-P3",
+      "valveId": "B-V3",
+      "gatewayId": "B-GW2",
+      "pumpStationId": "B-PS1",
+      "entitlementId": "B-ENT3",
+      "commandId": "CMD-B-ARR3",
+      "plannedM3": 18,
+      "minCompletionM3": 9,
+      "windowStart": "2027-03-15T08:10:00.000Z",
+      "windowEnd": "2027-03-15T09:10:00.000Z",
+      "status": "canceled",
+      "createdAt": "2027-03-14T17:00:00.000Z",
+      "canceledAt": "2027-03-15T08:05:00.000Z",
+      "cancelReason": "soil-moisture-79pct",
+      "revokeDelivery": "delivered",
+      "createdBy": "调度员-阿依古丽",
+      "dispatch": {
+        "state": "canceled",
+        "at": "2027-03-14T17:00:00.000Z",
+        "deliveredAt": "2027-03-14T17:00:00.000Z"
+      },
+      "derived": {
+        "phase": "executed_after_terminal",
+        "started": true,
+        "startedAtIso": "2027-03-15T08:10:00.000Z",
+        "endedAtIso": "2027-03-15T08:42:05.000Z",
+        "usedMilli": 6000,
+        "reservedMilli": 0,
+        "releasedMilli": 12000,
+        "unconfirmedLinkedMilli": 1500,
+        "unconfirmedFactCount": 1,
+        "protectedRemainingMilli": 3000,
+        "minCompletionMilli": 9000,
+        "sessionIds": [
+          "S-B-V3-MSG_B_MSG_V3_OPEN"
+        ],
+        "factIds": [
+          "MSG:B-MSG-M3-G1-1",
+          "MSG:B-MSG-M3-G1-2",
+          "MSG:B-MSG-M3-NOAMT",
+          "MSG:B-MSG-M3-G1-3",
+          "MSG:B-MSG-M3-G2-1"
+        ],
+        "receipts": [
+          {
+            "factId": "MSG:B-MSG-ARR3-ACK",
+            "messageId": "B-MSG-ARR3-ACK",
+            "type": "command_receipt",
+            "kind": "receipt",
+            "atIso": "2027-03-15T09:21:00.000Z",
+            "result": "revoke-acknowledged",
+            "reason": null,
+            "source": "device"
+          }
+        ],
+        "skippedByEstop": false,
+        "closeReasons": [
+          "local-emergency-stop"
+        ],
+        "estopClosed": true,
+        "executedAfterTerminal": true,
+        "overPlanMilli": 0
+      },
+      "revokeAckAt": "2027-03-15T09:21:00.000Z",
+      "farmerName": "李建国",
+      "plotName": "东坡三号地"
+    },
+    {
+      "id": "B-ARR5",
+      "farmerId": "B-F01",
+      "plotId": "B-P2",
+      "valveId": "B-V2",
+      "gatewayId": "B-GW1",
+      "pumpStationId": "B-PS1",
+      "entitlementId": "B-ENT2",
+      "commandId": "CMD-B-ARR5",
+      "plannedM3": 6,
+      "minCompletionM3": 3,
+      "windowStart": "2027-03-15T10:00:00.000Z",
+      "windowEnd": "2027-03-15T10:40:00.000Z",
+      "status": "revoked",
+      "createdAt": "2027-03-14T17:20:00.000Z",
+      "createdBy": "调度员-阿依古丽",
+      "dispatch": {
+        "state": "dispatched",
+        "at": "2027-03-14T17:20:00.000Z",
+        "deliveredAt": "2027-03-14T17:20:00.000Z"
+      },
+      "revokeDelivery": "delivered",
+      "derived": {
+        "phase": "revoked",
+        "started": false,
+        "startedAtIso": null,
+        "endedAtIso": null,
+        "usedMilli": 0,
+        "reservedMilli": 0,
+        "releasedMilli": 6000,
+        "unconfirmedLinkedMilli": 0,
+        "unconfirmedFactCount": 0,
+        "protectedRemainingMilli": 3000,
+        "minCompletionMilli": 3000,
+        "sessionIds": [],
+        "factIds": [],
+        "receipts": [],
+        "skippedByEstop": false,
+        "closeReasons": [],
+        "estopClosed": false,
+        "executedAfterTerminal": false,
+        "overPlanMilli": 0
+      },
+      "revokeReason": "plot_transfer:B-TRF-1",
+      "revokedAt": "2027-03-15T09:30:00.000Z",
+      "transferId": "B-TRF-1",
+      "farmerName": "马秀莲",
+      "plotName": "西坡二号地"
+    }
+  ],
+  "valves": [
+    {
+      "valveId": "B-V1",
+      "plotId": "B-P1",
+      "gatewayId": "B-GW1",
+      "observedState": "closed",
+      "observedAt": "2027-03-15T08:40:00.000Z",
+      "observedMessageId": "B-MSG-V1-CLOSE",
+      "expectedState": "closed",
+      "expectedReason": "当前没有生效安排",
+      "expectedArrangementId": null,
+      "estopId": null,
+      "alignment": "aligned",
+      "factsCount": 2
+    },
+    {
+      "valveId": "B-V2",
+      "plotId": "B-P2",
+      "gatewayId": "B-GW1",
+      "observedState": "closed",
+      "observedAt": "2027-03-15T08:50:00.000Z",
+      "observedMessageId": "B-MSG-V2-CLOSE",
+      "expectedState": "closed",
+      "expectedReason": "当前没有生效安排",
+      "expectedArrangementId": null,
+      "estopId": null,
+      "alignment": "aligned",
+      "factsCount": 2
+    },
+    {
+      "valveId": "B-V3",
+      "plotId": "B-P3",
+      "gatewayId": "B-GW2",
+      "observedState": "closed",
+      "observedAt": "2027-03-15T08:42:05.000Z",
+      "observedMessageId": "B-MSG-V3-CLOSE",
+      "expectedState": "closed",
+      "expectedReason": "当前没有生效安排",
+      "expectedArrangementId": null,
+      "estopId": null,
+      "alignment": "aligned",
+      "factsCount": 2
+    }
+  ],
+  "gateways": [
+    {
+      "id": "B-GW1",
+      "name": "西坡阀井网关",
+      "kind": "field_gateway",
+      "deviceId": "beishan-gw-01",
+      "hardwareEpoch": "hw-b1",
+      "registeredAt": "2027-03-01T09:00:00.000Z",
+      "pumpStationId": "B-PS1",
+      "online": true,
+      "disconnectedAt": "2027-03-15T07:55:00.000Z",
+      "lastSeenAt": "2027-03-15T09:25:00.000Z",
+      "reconnectedAt": "2027-03-15T09:25:00.000Z",
+      "stationName": "北岭泵站",
+      "valves": [
+        "B-V1",
+        "B-V2"
+      ]
+    },
+    {
+      "id": "B-GW2",
+      "name": "东坡阀井网关",
+      "kind": "field_gateway",
+      "deviceId": "beishan-gw-02",
+      "hardwareEpoch": "hw-b2",
+      "registeredAt": "2027-03-01T09:05:00.000Z",
+      "pumpStationId": "B-PS1",
+      "online": true,
+      "disconnectedAt": "2027-03-15T07:50:00.000Z",
+      "lastSeenAt": "2027-03-15T09:20:00.000Z",
+      "reconnectedAt": "2027-03-15T09:20:00.000Z",
+      "stationName": "北岭泵站",
+      "valves": [
+        "B-V3"
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "B-PS1",
+      "name": "北岭泵站",
+      "location": "西坡/东坡共用",
+      "capacityM3PerHour": 30,
+      "gatewayIds": [
+        "B-GW1",
+        "B-GW2"
+      ],
+      "effectiveCapacityMilliPerHour": 24000,
+      "restriction": {
+        "restricted": true,
+        "conflicts": [
+          "CF-B-PS1-20270315T081000000Z"
+        ]
+      },
+      "conflicts": [
+        {
+          "id": "CF-B-PS1-20270315T081000000Z",
+          "stationId": "B-PS1",
+          "startAt": "2027-03-15T08:10:00.000Z",
+          "endAt": "2027-03-15T08:42:05.000Z",
+          "peakLoadMilliPerHour": 46000,
+          "capacityMilliPerHour": 24000,
+          "excessMilliPerHour": 22000,
+          "sources": [
+            {
+              "arrangementId": "B-ARR1",
+              "farmerId": "B-F01",
+              "plotId": "B-P1",
+              "gatewayId": "B-GW1",
+              "valveId": "B-V1",
+              "sessionId": "S-B-V1-MSG_B_MSG_V1_OPEN",
+              "rateMilliPerHour": 16000,
+              "openAt": "2027-03-15T08:00:00.000Z",
+              "closeAt": "2027-03-15T08:40:00.000Z",
+              "openFactMessageId": "B-MSG-V1-OPEN",
+              "closeFactMessageId": "B-MSG-V1-CLOSE"
+            },
+            {
+              "arrangementId": "B-ARR3",
+              "farmerId": "B-F02",
+              "plotId": "B-P3",
+              "gatewayId": "B-GW2",
+              "valveId": "B-V3",
+              "sessionId": "S-B-V3-MSG_B_MSG_V3_OPEN",
+              "rateMilliPerHour": 20000,
+              "openAt": "2027-03-15T08:10:00.000Z",
+              "closeAt": "2027-03-15T08:42:05.000Z",
+              "openFactMessageId": "B-MSG-V3-OPEN",
+              "closeFactMessageId": "B-MSG-V3-CLOSE"
+            },
+            {
+              "arrangementId": "B-ARR2",
+              "farmerId": "B-F01",
+              "plotId": "B-P2",
+              "gatewayId": "B-GW1",
+              "valveId": "B-V2",
+              "sessionId": "S-B-V2-MSG_B_MSG_V2_OPEN",
+              "rateMilliPerHour": 10000,
+              "openAt": "2027-03-15T08:20:00.000Z",
+              "closeAt": "2027-03-15T08:50:00.000Z",
+              "openFactMessageId": "B-MSG-V2-OPEN",
+              "closeFactMessageId": "B-MSG-V2-CLOSE"
+            }
+          ],
+          "status": "open",
+          "mitigation": null,
+          "firstDetectedAt": "2026-12-04T07:04:51.115Z",
+          "reconciledAt": "2026-12-04T07:04:51.120Z"
+        }
+      ]
+    }
+  ],
+  "conflicts": [
+    {
+      "id": "CF-B-PS1-20270315T081000000Z",
+      "stationId": "B-PS1",
+      "startAt": "2027-03-15T08:10:00.000Z",
+      "endAt": "2027-03-15T08:42:05.000Z",
+      "peakLoadMilliPerHour": 46000,
+      "capacityMilliPerHour": 24000,
+      "excessMilliPerHour": 22000,
+      "sources": [
+        {
+          "arrangementId": "B-ARR1",
+          "farmerId": "B-F01",
+          "plotId": "B-P1",
+          "gatewayId": "B-GW1",
+          "valveId": "B-V1",
+          "sessionId": "S-B-V1-MSG_B_MSG_V1_OPEN",
+          "rateMilliPerHour": 16000,
+          "openAt": "2027-03-15T08:00:00.000Z",
+          "closeAt": "2027-03-15T08:40:00.000Z",
+          "openFactMessageId": "B-MSG-V1-OPEN",
+          "closeFactMessageId": "B-MSG-V1-CLOSE"
+        },
+        {
+          "arrangementId": "B-ARR3",
+          "farmerId": "B-F02",
+          "plotId": "B-P3",
+          "gatewayId": "B-GW2",
+          "valveId": "B-V3",
+          "sessionId": "S-B-V3-MSG_B_MSG_V3_OPEN",
+          "rateMilliPerHour": 20000,
+          "openAt": "2027-03-15T08:10:00.000Z",
+          "closeAt": "2027-03-15T08:42:05.000Z",
+          "openFactMessageId": "B-MSG-V3-OPEN",
+          "closeFactMessageId": "B-MSG-V3-CLOSE"
+        },
+        {
+          "arrangementId": "B-ARR2",
+          "farmerId": "B-F01",
+          "plotId": "B-P2",
+          "gatewayId": "B-GW1",
+          "valveId": "B-V2",
+          "sessionId": "S-B-V2-MSG_B_MSG_V2_OPEN",
+          "rateMilliPerHour": 10000,
+          "openAt": "2027-03-15T08:20:00.000Z",
+          "closeAt": "2027-03-15T08:50:00.000Z",
+          "openFactMessageId": "B-MSG-V2-OPEN",
+          "closeFactMessageId": "B-MSG-V2-CLOSE"
+        }
+      ],
+      "status": "open",
+      "mitigation": null,
+      "firstDetectedAt": "2026-12-04T07:04:51.115Z",
+      "reconciledAt": "2026-12-04T07:04:51.120Z"
+    }
+  ],
+  "estops": [
+    {
+      "id": "EST-POL-beishan-estop-v1",
+      "source": "backend-policy",
+      "policyId": "beishan-estop-v1",
+      "scope": {
+        "kind": "gateway",
+        "targetId": "B-GW2"
+      },
+      "issuedAt": "2027-03-15T08:40:00.000Z",
+      "effectiveAt": "2027-03-15T08:40:00.000Z",
+      "reason": "pump-vibration-boundary",
+      "status": "lifted",
+      "deliveredAt": null,
+      "liftedAt": "2027-03-15T09:10:00.000Z",
+      "liftNote": "后台急停策略随现场复位解除"
+    },
+    {
+      "id": "B-EST-1",
+      "source": "local-button",
+      "factId": "MSG:B-MSG-EST-1",
+      "scope": {
+        "kind": "gateway",
+        "targetId": "B-GW2"
+      },
+      "issuedAt": "2027-03-15T08:42:00.000Z",
+      "effectiveAt": "2027-03-15T08:42:00.000Z",
+      "reason": "泵机振动，现场拍下本地急停",
+      "status": "lifted",
+      "deliveredAt": null,
+      "liftedAt": "2027-03-15T09:05:00.000Z",
+      "liftNote": "现场复查泵路正常，复位本地急停"
+    }
+  ],
+  "transfers": [
+    {
+      "id": "B-TRF-1",
+      "plotId": "B-P2",
+      "plotName": "西坡二号地",
+      "fromFarmerId": "B-F01",
+      "fromFarmerName": "马秀莲",
+      "toFarmerId": "B-F02",
+      "toFarmerName": "李建国",
+      "at": "2027-03-15T09:30:00.000Z",
+      "reason": "土地流转：西坡二号地转交李建国",
+      "entitlementId": "B-ENT4",
+      "hasNewEntitlement": true,
+      "source": "pack"
+    }
+  ],
+  "observations": [
+    {
+      "id": "B-SO1-0600",
+      "plotId": "B-P1",
+      "at": "2027-03-15T06:00:00.000Z",
+      "moisturePct": 42,
+      "source": "probe-b1"
+    },
+    {
+      "id": "B-SO2-0630",
+      "plotId": "B-P2",
+      "at": "2027-03-15T06:30:00.000Z",
+      "moisturePct": 81,
+      "source": "probe-b2"
+    },
+    {
+      "id": "B-SO3-0720",
+      "plotId": "B-P3",
+      "at": "2027-03-15T07:20:00.000Z",
+      "moisturePct": 79,
+      "source": "field-phone"
+    },
+    {
+      "id": "B-SO1-1800",
+      "plotId": "B-P1",
+      "at": "2027-03-15T18:00:00.000Z",
+      "moisturePct": 55,
+      "source": "probe-b1"
+    }
+  ],
+  "pending": [
+    {
+      "id": "PEND-AMOUNT-MSG_B_MSG_M3_NOAMT",
+      "status": "open",
+      "resolution": null,
+      "code": "MISSING_FLOW_AMOUNT",
+      "severity": "medium",
+      "atIso": "2027-03-15T08:30:00.000Z",
+      "factId": "MSG:B-MSG-M3-NOAMT",
+      "messageId": "B-MSG-M3-NOAMT",
+      "refs": {
+        "deviceId": "beishan-gw-02",
+        "meterId": "B-M3",
+        "plotId": "B-P3",
+        "valveId": "B-V3"
+      },
+      "question": "流量增量消息未携带可结算水量"
+    },
+    {
+      "id": "PEND-FLOW-UA-MSG_B_MSG_M3_G2_1",
+      "status": "open",
+      "resolution": null,
+      "code": "FLOW_OUTSIDE_SESSION",
+      "severity": "medium",
+      "atIso": "2027-03-15T08:50:00.000Z",
+      "factId": "MSG:B-MSG-M3-G2-1",
+      "refs": {
+        "meterId": "B-M3",
+        "plotId": "B-P3",
+        "farmerId": "B-F02",
+        "entitlementId": "B-ENT3"
+      },
+      "volumeMilli": 1500,
+      "question": "流量发生在阀门 B-V3 任何已核对开合会话之外（可能是迟到脉冲或未记录用水）"
+    },
+    {
+      "id": "PEND-FLOW-UA-MSG_B_MSG_MX_UNKNOWN",
+      "status": "open",
+      "resolution": null,
+      "code": "METER_WITHOUT_VALVE",
+      "severity": "medium",
+      "atIso": "2027-03-15T12:30:00.000Z",
+      "factId": "MSG:B-MSG-MX-UNKNOWN",
+      "refs": {
+        "meterId": "B-MX-unknown",
+        "plotId": null,
+        "farmerId": null,
+        "entitlementId": null
+      },
+      "volumeMilli": 3000,
+      "question": "计量表 B-MX-unknown 未配置阀门/地块"
+    }
+  ],
+  "issues": [
+    {
+      "id": "ISSUE-UNCONFIRMED-UA-MSG_B_MSG_MX_UNKNOWN",
+      "code": "METER_WITHOUT_VALVE",
+      "severity": "high",
+      "atIso": "2027-03-15T12:30:00.000Z",
+      "title": "存在无法核对归属的流量事实（METER_WITHOUT_VALVE）",
+      "detail": "计量表 B-MX-unknown 未配置阀门/地块",
+      "refs": {
+        "factId": "MSG:B-MSG-MX-UNKNOWN"
+      }
+    },
+    {
+      "id": "ISSUE-TRANSFER-CLOSE-B-ENT2",
+      "code": "ENTITLEMENT_CLOSED_BY_TRANSFER",
+      "severity": "info",
+      "atIso": "2027-03-15T09:30:00.000Z",
+      "title": "原农户额度 B-ENT2 随地块转交关闭，未用余量不转移",
+      "detail": "转交记录 B-TRF-1；新农户须持有本地块、本灌季的独立额度。",
+      "refs": {
+        "entitlementId": "B-ENT2",
+        "transferId": "B-TRF-1"
+      }
+    },
+    {
+      "id": "ISSUE-CONFLICT-CF-B-PS1-20270315T081000000Z",
+      "code": "CAPACITY_CONFLICT",
+      "severity": "high",
+      "atIso": "2027-03-15T08:10:00.000Z",
+      "title": "泵站 B-PS1 离线/并行执行超出能力 46.0 > 24.0 m³/h",
+      "detail": "冲突时段 2027-03-15T08:10:00.000Z ~ 2027-03-15T08:42:05.000Z，超 22.0 m³/h；来源安排：B-ARR1、B-ARR3、B-ARR2。历史流量保持不变，后续安排已受限。",
+      "refs": {
+        "conflictId": "CF-B-PS1-20270315T081000000Z",
+        "sources": [
+          "B-ARR1",
+          "B-ARR3",
+          "B-ARR2"
+        ]
+      }
+    },
+    {
+      "id": "ISSUE-EXEC-AFTER-B-ARR3",
+      "code": "EXECUTED_AFTER_TERMINAL",
+      "severity": "high",
+      "atIso": "2027-03-15T08:10:00.000Z",
+      "title": "安排 B-ARR3 后台已取消，但网关仍上报了执行事实",
+      "detail": "可核对流量 6.000 m³ 已按设备事实计入 B-F02 的额度；撤销意图与设备事实分别留痕，不互相覆盖。",
+      "refs": {
+        "arrangementId": "B-ARR3",
+        "usedMilli": 6000
+      }
+    }
+  ],
+  "quarantine": [
+    {
+      "id": "Q-B-ARR5",
+      "arrangementId": "B-ARR5",
+      "commandId": "CMD-B-ARR5",
+      "plotId": "B-P2",
+      "valveId": "B-V2",
+      "gatewayId": "B-GW1",
+      "oldFarmerId": "B-F01",
+      "newFarmerId": "B-F02",
+      "transferId": "B-TRF-1",
+      "at": "2027-03-15T09:30:00.000Z",
+      "delivery": "delivered",
+      "reason": "plot-ownership-transfer"
+    }
+  ],
+  "auditTail": [
+    {
+      "at": "2027-03-15T09:30:00.000Z",
+      "seq": 1,
+      "action": "transfer.started-protected",
+      "detail": {
+        "arrangementId": "B-ARR2",
+        "transferId": "B-TRF-1",
+        "usedMilli": 5000
+      }
+    },
+    {
+      "at": "2027-03-15T09:30:00.000Z",
+      "seq": 2,
+      "action": "transfer.command-revoked",
+      "detail": {
+        "arrangementId": "B-ARR5",
+        "transferId": "B-TRF-1",
+        "delivery": "delivered"
+      }
+    },
+    {
+      "at": "2027-03-15T09:30:00.000Z",
+      "seq": 3,
+      "action": "plot.transfer",
+      "detail": {
+        "transferId": "B-TRF-1",
+        "plotId": "B-P2",
+        "from": "B-F01",
+        "to": "B-F02",
+        "revoked": [
+          "B-ARR5"
+        ],
+        "protectedStarted": [
+          "B-ARR2"
+        ],
+        "entitlementId": "B-ENT4"
+      }
+    }
+  ]
+}

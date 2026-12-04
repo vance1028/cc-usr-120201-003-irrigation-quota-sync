@@ -1,0 +1,562 @@
+{
+  "format": "irrigation-pack/v1",
+  "scenarioId": "coop-beishan-case-b",
+  "title": "北岭联合灌溉合作社 · 春灌离线冲突与换户案例 B",
+  "description": "另一份完全独立的合作社/地块/泵站/事件资料：两台离线网关共享北岭泵站，限流策略降级后三方叠加超能力；墒情偏高、取消未达、本地急停、换表代际、跨日重复与地块转交同时出现。可由 scripts/run-pack.mjs 或 CLI run 直接运行。",
+  "clock": "2027-03-16T08:30:00.000Z",
+  "config": {
+    "moisturePausePct": 70,
+    "moistureFreshHours": 36,
+    "unit": "m3"
+  },
+  "coop": {
+    "id": "coop-beishan",
+    "name": "北岭联合灌溉合作社",
+    "region": "北岭春灌片区"
+  },
+  "season": {
+    "id": "2027-spring",
+    "name": "2027年春灌季",
+    "start": "2027-03-01T00:00:00.000Z",
+    "end": "2027-04-30T23:59:59.000Z"
+  },
+  "groups": [
+    { "id": "g-west", "name": "西坡片", "farmerIds": ["B-F01"], "stationIds": ["B-PS1"] },
+    { "id": "g-east", "name": "东坡片", "farmerIds": ["B-F02"], "stationIds": ["B-PS1"] }
+  ],
+  "farmers": [
+    { "id": "B-F01", "name": "马秀莲", "group": "g-west" },
+    { "id": "B-F02", "name": "李建国", "group": "g-east" }
+  ],
+  "plots": [
+    {
+      "id": "B-P1",
+      "name": "西坡一号地",
+      "farmerId": "B-F01",
+      "areaMu": 9.6,
+      "crop": "春小麦",
+      "valves": [
+        { "id": "B-V1", "name": "西坡一号阀", "gatewayId": "B-GW1", "meterId": "B-M1", "flowRateM3h": 16, "baselineReadingM3": 0 }
+      ]
+    },
+    {
+      "id": "B-P2",
+      "name": "西坡二号地",
+      "farmerId": "B-F01",
+      "areaMu": 7.2,
+      "crop": "春玉米",
+      "valves": [
+        { "id": "B-V2", "name": "西坡二号阀", "gatewayId": "B-GW1", "meterId": "B-M2", "flowRateM3h": 10, "baselineReadingM3": 0 }
+      ]
+    },
+    {
+      "id": "B-P3",
+      "name": "东坡三号地",
+      "farmerId": "B-F02",
+      "areaMu": 11.0,
+      "crop": "春小麦",
+      "valves": [
+        { "id": "B-V3", "name": "东坡三号阀", "gatewayId": "B-GW2", "meterId": "B-M3", "flowRateM3h": 20, "baselineReadingM3": 0 }
+      ]
+    }
+  ],
+  "gateways": [
+    {
+      "id": "B-GW1",
+      "name": "西坡阀井网关",
+      "kind": "field_gateway",
+      "deviceId": "beishan-gw-01",
+      "hardwareEpoch": "hw-b1",
+      "registeredAt": "2027-03-01T09:00:00.000Z",
+      "pumpStationId": "B-PS1",
+      "online": true
+    },
+    {
+      "id": "B-GW2",
+      "name": "东坡阀井网关",
+      "kind": "field_gateway",
+      "deviceId": "beishan-gw-02",
+      "hardwareEpoch": "hw-b2",
+      "registeredAt": "2027-03-01T09:05:00.000Z",
+      "pumpStationId": "B-PS1",
+      "online": true
+    }
+  ],
+  "pumpStations": [
+    {
+      "id": "B-PS1",
+      "name": "北岭泵站",
+      "location": "西坡/东坡共用",
+      "capacityM3PerHour": 30,
+      "gatewayIds": ["B-GW1", "B-GW2"]
+    }
+  ],
+  "entitlements": [
+    { "id": "B-ENT1", "farmerId": "B-F01", "plotId": "B-P1", "seasonId": "2027-spring", "quotaM3": 30, "validFrom": "2027-03-01T00:00:00.000Z", "validTo": "2027-04-30T23:59:59.000Z" },
+    { "id": "B-ENT2", "farmerId": "B-F01", "plotId": "B-P2", "seasonId": "2027-spring", "quotaM3": 18, "validFrom": "2027-03-01T00:00:00.000Z", "validTo": "2027-04-30T23:59:59.000Z" },
+    { "id": "B-ENT3", "farmerId": "B-F02", "plotId": "B-P3", "seasonId": "2027-spring", "quotaM3": 26, "validFrom": "2027-03-01T00:00:00.000Z", "validTo": "2027-04-30T23:59:59.000Z" },
+    { "id": "B-ENT4", "farmerId": "B-F02", "plotId": "B-P2", "seasonId": "2027-spring", "quotaM3": 16, "validFrom": "2027-03-15T09:00:00.000Z", "validTo": "2027-04-30T23:59:59.000Z", "note": "地块转交后新农户额度" }
+  ],
+  "soilObservations": [
+    { "id": "B-SO1-0600", "plotId": "B-P1", "at": "2027-03-15T06:00:00.000Z", "moisturePct": 42, "source": "probe-b1" },
+    { "id": "B-SO2-0630", "plotId": "B-P2", "at": "2027-03-15T06:30:00.000Z", "moisturePct": 81, "source": "probe-b2" },
+    { "id": "B-SO3-0720", "plotId": "B-P3", "at": "2027-03-15T07:20:00.000Z", "moisturePct": 79, "source": "field-phone" },
+    { "id": "B-SO1-1800", "plotId": "B-P1", "at": "2027-03-15T18:00:00.000Z", "moisturePct": 55, "source": "probe-b1" }
+  ],
+  "transfers": [
+    {
+      "id": "B-TRF-1",
+      "plotId": "B-P2",
+      "fromFarmerId": "B-F01",
+      "toFarmerId": "B-F02",
+      "at": "2027-03-15T09:30:00.000Z",
+      "entitlementId": "B-ENT4",
+      "reason": "土地流转：西坡二号地转交李建国"
+    }
+  ],
+  "arrangements": [
+    {
+      "id": "B-ARR1",
+      "farmerId": "B-F01",
+      "plotId": "B-P1",
+      "valveId": "B-V1",
+      "gatewayId": "B-GW1",
+      "pumpStationId": "B-PS1",
+      "entitlementId": "B-ENT1",
+      "commandId": "CMD-B-ARR1",
+      "plannedM3": 12,
+      "minCompletionM3": 6,
+      "windowStart": "2027-03-15T08:00:00.000Z",
+      "windowEnd": "2027-03-15T08:40:00.000Z",
+      "status": "dispatched",
+      "createdAt": "2027-03-14T16:10:00.000Z",
+      "createdBy": "调度员-阿依古丽"
+    },
+    {
+      "id": "B-ARR2",
+      "farmerId": "B-F01",
+      "plotId": "B-P2",
+      "valveId": "B-V2",
+      "gatewayId": "B-GW1",
+      "pumpStationId": "B-PS1",
+      "entitlementId": "B-ENT2",
+      "commandId": "CMD-B-ARR2",
+      "plannedM3": 8,
+      "minCompletionM3": 4,
+      "windowStart": "2027-03-15T08:20:00.000Z",
+      "windowEnd": "2027-03-15T08:50:00.000Z",
+      "status": "dispatched",
+      "createdAt": "2027-03-14T16:12:00.000Z",
+      "createdBy": "调度员-阿依古丽"
+    },
+    {
+      "id": "B-ARR3",
+      "farmerId": "B-F02",
+      "plotId": "B-P3",
+      "valveId": "B-V3",
+      "gatewayId": "B-GW2",
+      "pumpStationId": "B-PS1",
+      "entitlementId": "B-ENT3",
+      "commandId": "CMD-B-ARR3",
+      "plannedM3": 18,
+      "minCompletionM3": 9,
+      "windowStart": "2027-03-15T08:10:00.000Z",
+      "windowEnd": "2027-03-15T09:10:00.000Z",
+      "status": "canceled",
+      "createdAt": "2027-03-14T17:00:00.000Z",
+      "canceledAt": "2027-03-15T08:05:00.000Z",
+      "cancelReason": "soil-moisture-79pct",
+      "revokeDelivery": "pending",
+      "createdBy": "调度员-阿依古丽"
+    },
+    {
+      "id": "B-ARR5",
+      "farmerId": "B-F01",
+      "plotId": "B-P2",
+      "valveId": "B-V2",
+      "gatewayId": "B-GW1",
+      "pumpStationId": "B-PS1",
+      "entitlementId": "B-ENT2",
+      "commandId": "CMD-B-ARR5",
+      "plannedM3": 6,
+      "minCompletionM3": 3,
+      "windowStart": "2027-03-15T10:00:00.000Z",
+      "windowEnd": "2027-03-15T10:40:00.000Z",
+      "status": "dispatched",
+      "createdAt": "2027-03-14T17:20:00.000Z",
+      "createdBy": "调度员-阿依古丽"
+    }
+  ],
+  "policies": [
+    {
+      "policyId": "beishan-pump-cap-v1",
+      "version": "v1",
+      "kind": "pump_capacity",
+      "issuedAt": "2027-03-14T18:00:00.000Z",
+      "target": "B-PS1",
+      "payload": { "mode": "normal", "limit": 30, "unit": "m3/h" }
+    },
+    {
+      "policyId": "beishan-pump-cap-v2",
+      "version": "v2",
+      "kind": "pump_capacity",
+      "issuedAt": "2027-03-15T07:00:00.000Z",
+      "target": "B-PS1",
+      "payload": { "mode": "restricted", "limit": 24, "unit": "m3/h", "reason": "泵站检修限流" }
+    },
+    {
+      "policyId": "beishan-ent-v1",
+      "version": "v1",
+      "kind": "water_entitlement",
+      "issuedAt": "2027-03-01T08:00:00.000Z",
+      "target": "B-F01",
+      "payload": { "mode": "normal", "limit": 48, "unit": "m3", "note": "片区额度参考，结构化额度以 entitlements 为准" }
+    },
+    {
+      "policyId": "beishan-estop-v1",
+      "version": "v1",
+      "kind": "emergency_stop",
+      "issuedAt": "2027-03-15T08:40:00.000Z",
+      "target": "B-GW2",
+      "payload": { "reason": "pump-vibration-boundary" }
+    }
+  ],
+  "events": [
+    {
+      "eventId": "B-EV-100",
+      "messageId": "B-MSG-GW1-DISC",
+      "deviceId": "beishan-gw-01",
+      "type": "gateway_disconnected",
+      "sequence": 0,
+      "observedAt": "2027-03-15T07:55:00.000Z",
+      "receivedAt": "2027-03-15T07:55:01.000Z",
+      "payload": { "reason": "mountain-link-down" }
+    },
+    {
+      "eventId": "B-EV-300",
+      "messageId": "B-MSG-GW2-DISC",
+      "deviceId": "beishan-gw-02",
+      "type": "gateway_disconnected",
+      "sequence": 1,
+      "observedAt": "2027-03-15T07:50:00.000Z",
+      "receivedAt": "2027-03-15T07:50:02.000Z",
+      "payload": { "reason": "mountain-link-down" }
+    },
+    {
+      "eventId": "B-EV-101",
+      "messageId": "B-MSG-V1-OPEN",
+      "deviceId": "beishan-gw-01",
+      "type": "valve_opened",
+      "sequence": 2,
+      "observedAt": "2027-03-15T08:00:00.000Z",
+      "receivedAt": "2027-03-15T08:00:02.000Z",
+      "payload": { "valveId": "B-V1", "arrangementId": "B-ARR1", "state": "open" }
+    },
+    {
+      "eventId": "B-EV-102",
+      "messageId": "B-MSG-M1-R1",
+      "deviceId": "beishan-gw-01",
+      "type": "flow_increment",
+      "sequence": 11,
+      "observedAt": "2027-03-15T08:05:00.000Z",
+      "receivedAt": "2027-03-15T08:05:03.000Z",
+      "payload": { "meterId": "B-M1", "valveId": "B-V1", "readingM3": 2.6 }
+    },
+    {
+      "eventId": "B-EV-301",
+      "messageId": "B-MSG-V3-OPEN",
+      "deviceId": "beishan-gw-02",
+      "type": "valve_opened",
+      "sequence": 10,
+      "observedAt": "2027-03-15T08:10:00.000Z",
+      "receivedAt": "2027-03-15T08:10:02.000Z",
+      "payload": { "valveId": "B-V3", "arrangementId": "B-ARR3", "state": "open" }
+    },
+    {
+      "eventId": "B-EV-103",
+      "messageId": "B-MSG-M1-R2",
+      "deviceId": "beishan-gw-01",
+      "type": "flow_increment",
+      "sequence": 12,
+      "observedAt": "2027-03-15T08:15:00.000Z",
+      "receivedAt": "2027-03-15T09:02:00.000Z",
+      "payload": { "meterId": "B-M1", "valveId": "B-V1", "readingM3": 5.2 }
+    },
+    {
+      "eventId": "B-EV-302",
+      "messageId": "B-MSG-M3-G1-1",
+      "deviceId": "beishan-gw-02",
+      "type": "flow_increment",
+      "sequence": 11,
+      "observedAt": "2027-03-15T08:15:00.000Z",
+      "receivedAt": "2027-03-15T08:15:04.000Z",
+      "payload": { "meterId": "B-M3", "valveId": "B-V3", "deltaM3": 2.0 }
+    },
+    {
+      "eventId": "B-EV-201",
+      "messageId": "B-MSG-V2-OPEN",
+      "deviceId": "beishan-gw-01",
+      "type": "valve_opened",
+      "sequence": 3,
+      "observedAt": "2027-03-15T08:20:00.000Z",
+      "receivedAt": "2027-03-15T08:20:02.000Z",
+      "payload": { "valveId": "B-V2", "arrangementId": "B-ARR2", "state": "open" }
+    },
+    {
+      "eventId": "B-EV-202",
+      "messageId": "B-MSG-M2-1",
+      "deviceId": "beishan-gw-01",
+      "type": "flow_increment",
+      "sequence": 21,
+      "observedAt": "2027-03-15T08:25:00.000Z",
+      "receivedAt": "2027-03-15T08:25:02.000Z",
+      "payload": { "meterId": "B-M2", "valveId": "B-V2", "arrangementId": "B-ARR2", "deltaM3": 1.0 }
+    },
+    {
+      "eventId": "B-EV-104",
+      "messageId": "B-MSG-M1-R3",
+      "deviceId": "beishan-gw-01",
+      "type": "flow_increment",
+      "sequence": 13,
+      "observedAt": "2027-03-15T08:25:00.000Z",
+      "receivedAt": "2027-03-15T08:25:03.000Z",
+      "payload": { "meterId": "B-M1", "valveId": "B-V1", "readingM3": 7.8 }
+    },
+    {
+      "eventId": "B-EV-105",
+      "messageId": "B-MSG-M1-R3",
+      "deviceId": "beishan-gw-01",
+      "type": "flow_increment",
+      "sequence": 13,
+      "observedAt": "2027-03-15T08:25:00.000Z",
+      "receivedAt": "2027-03-16T08:00:00.000Z",
+      "payload": { "meterId": "B-M1", "valveId": "B-V1", "readingM3": 7.8, "forwardedBy": "relay-next-day" }
+    },
+    {
+      "eventId": "B-EV-309",
+      "messageId": "B-MSG-M3-NOAMT",
+      "deviceId": "beishan-gw-02",
+      "type": "flow_increment",
+      "sequence": 18,
+      "observedAt": "2027-03-15T08:30:00.000Z",
+      "receivedAt": "2027-03-15T08:30:05.000Z",
+      "payload": { "meterId": "B-M3", "valveId": "B-V3", "result": "observed", "note": "固件未带水量字段" }
+    },
+    {
+      "eventId": "B-EV-203",
+      "messageId": "B-MSG-M2-2",
+      "deviceId": "beishan-gw-01",
+      "type": "flow_increment",
+      "sequence": 22,
+      "observedAt": "2027-03-15T08:30:00.000Z",
+      "receivedAt": "2027-03-15T08:30:02.000Z",
+      "payload": { "meterId": "B-M2", "valveId": "B-V2", "arrangementId": "B-ARR2", "deltaM3": 1.0 }
+    },
+    {
+      "eventId": "B-EV-303",
+      "messageId": "B-MSG-M3-G1-2",
+      "deviceId": "beishan-gw-02",
+      "type": "flow_increment",
+      "sequence": 12,
+      "observedAt": "2027-03-15T08:25:00.000Z",
+      "receivedAt": "2027-03-15T09:10:00.000Z",
+      "payload": { "meterId": "B-M3", "valveId": "B-V3", "deltaM3": 2.0 }
+    },
+    {
+      "eventId": "B-EV-204",
+      "messageId": "B-MSG-M2-3",
+      "deviceId": "beishan-gw-01",
+      "type": "flow_increment",
+      "sequence": 23,
+      "observedAt": "2027-03-15T08:35:00.000Z",
+      "receivedAt": "2027-03-15T08:35:02.000Z",
+      "payload": { "meterId": "B-M2", "valveId": "B-V2", "arrangementId": "B-ARR2", "deltaM3": 1.0 }
+    },
+    {
+      "eventId": "B-EV-304",
+      "messageId": "B-MSG-M3-G1-3",
+      "deviceId": "beishan-gw-02",
+      "type": "flow_increment",
+      "sequence": 13,
+      "observedAt": "2027-03-15T08:35:00.000Z",
+      "receivedAt": "2027-03-15T08:35:04.000Z",
+      "payload": { "meterId": "B-M3", "valveId": "B-V3", "deltaM3": 2.0 }
+    },
+    {
+      "eventId": "B-EV-205",
+      "messageId": "B-MSG-M2-4",
+      "deviceId": "beishan-gw-01",
+      "type": "flow_increment",
+      "sequence": 24,
+      "observedAt": "2027-03-15T08:40:00.000Z",
+      "receivedAt": "2027-03-15T08:40:02.000Z",
+      "payload": { "meterId": "B-M2", "valveId": "B-V2", "arrangementId": "B-ARR2", "deltaM3": 1.0 }
+    },
+    {
+      "eventId": "B-EV-106",
+      "messageId": "B-MSG-V1-CLOSE",
+      "deviceId": "beishan-gw-01",
+      "type": "valve_closed",
+      "sequence": 4,
+      "observedAt": "2027-03-15T08:40:00.000Z",
+      "receivedAt": "2027-03-15T08:40:02.000Z",
+      "payload": { "valveId": "B-V1", "arrangementId": "B-ARR1", "state": "closed", "reason": "schedule-end" }
+    },
+    {
+      "eventId": "B-EV-107",
+      "messageId": "B-MSG-M1-R4",
+      "deviceId": "beishan-gw-01",
+      "type": "flow_increment",
+      "sequence": 14,
+      "observedAt": "2027-03-15T08:40:00.000Z",
+      "receivedAt": "2027-03-15T08:40:03.000Z",
+      "payload": { "meterId": "B-M1", "valveId": "B-V1", "readingM3": 10.6 }
+    },
+    {
+      "eventId": "B-EV-305",
+      "messageId": "B-MSG-EST-1",
+      "deviceId": "beishan-gw-02",
+      "type": "emergency_stop",
+      "sequence": 14,
+      "observedAt": "2027-03-15T08:42:00.000Z",
+      "receivedAt": "2027-03-15T08:42:01.000Z",
+      "payload": { "estopId": "B-EST-1", "scope": "gateway:B-GW2", "source": "local-button", "reason": "泵机振动，现场拍下本地急停" }
+    },
+    {
+      "eventId": "B-EV-306",
+      "messageId": "B-MSG-V3-CLOSE",
+      "deviceId": "beishan-gw-02",
+      "type": "valve_closed",
+      "sequence": 15,
+      "observedAt": "2027-03-15T08:42:05.000Z",
+      "receivedAt": "2027-03-15T08:42:06.000Z",
+      "payload": { "valveId": "B-V3", "arrangementId": "B-ARR3", "state": "closed", "reason": "local-emergency-stop", "source": "local-button", "estopId": "B-EST-1" }
+    },
+    {
+      "eventId": "B-EV-206",
+      "messageId": "B-MSG-M2-5",
+      "deviceId": "beishan-gw-01",
+      "type": "flow_increment",
+      "sequence": 25,
+      "observedAt": "2027-03-15T08:45:00.000Z",
+      "receivedAt": "2027-03-15T08:45:02.000Z",
+      "payload": { "meterId": "B-M2", "valveId": "B-V2", "arrangementId": "B-ARR2", "deltaM3": 1.0 }
+    },
+    {
+      "eventId": "B-EV-307",
+      "messageId": "B-MSG-M3-REPLACED",
+      "deviceId": "beishan-gw-02",
+      "type": "meter_replaced",
+      "sequence": 16,
+      "observedAt": "2027-03-15T08:45:00.000Z",
+      "receivedAt": "2027-03-15T08:45:05.000Z",
+      "payload": { "meterId": "B-M3", "newGeneration": "gen-2", "reason": "meter-fault-replaced" }
+    },
+    {
+      "eventId": "B-EV-308",
+      "messageId": "B-MSG-M3-G2-1",
+      "deviceId": "beishan-gw-02",
+      "type": "flow_increment",
+      "sequence": 17,
+      "observedAt": "2027-03-15T08:50:00.000Z",
+      "receivedAt": "2027-03-15T08:50:03.000Z",
+      "payload": { "meterId": "B-M3", "valveId": "B-V3", "meterGeneration": "gen-2", "deltaM3": 1.5, "note": "换表后自测脉冲，阀已关" }
+    },
+    {
+      "eventId": "B-EV-207",
+      "messageId": "B-MSG-V2-CLOSE",
+      "deviceId": "beishan-gw-01",
+      "type": "valve_closed",
+      "sequence": 5,
+      "observedAt": "2027-03-15T08:50:00.000Z",
+      "receivedAt": "2027-03-15T08:50:02.000Z",
+      "payload": { "valveId": "B-V2", "arrangementId": "B-ARR2", "state": "closed", "reason": "schedule-end" }
+    },
+    {
+      "eventId": "B-EV-208",
+      "messageId": "B-MSG-V2-CLOSE",
+      "deviceId": "beishan-gw-01",
+      "type": "valve_closed",
+      "sequence": 5,
+      "observedAt": "2027-03-15T08:50:00.000Z",
+      "receivedAt": "2027-03-16T00:20:00.000Z",
+      "payload": { "valveId": "B-V2", "arrangementId": "B-ARR2", "state": "closed", "reason": "schedule-end", "forwardedBy": "relay-overnight" }
+    },
+    {
+      "eventId": "B-EV-310",
+      "messageId": "B-MSG-EST-1-RESET",
+      "deviceId": "beishan-gw-02",
+      "type": "estop_reset",
+      "sequence": 19,
+      "observedAt": "2027-03-15T09:05:00.000Z",
+      "receivedAt": "2027-03-15T09:05:04.000Z",
+      "payload": { "estopId": "B-EST-1", "source": "dispatcher", "reason": "现场复查泵路正常，复位本地急停" }
+    },
+    {
+      "eventId": "B-EV-311",
+      "messageId": "B-MSG-EST-POL-RESET",
+      "deviceId": "beishan-gw-02",
+      "type": "estop_reset",
+      "sequence": 20,
+      "observedAt": "2027-03-15T09:10:00.000Z",
+      "receivedAt": "2027-03-15T09:10:02.000Z",
+      "payload": { "estopId": "EST-POL-beishan-estop-v1", "source": "dispatcher", "reason": "后台急停策略随现场复位解除" }
+    },
+    {
+      "eventId": "B-EV-399",
+      "messageId": "B-MSG-GW2-RECONNECT",
+      "deviceId": "beishan-gw-02",
+      "type": "gateway_reconnected",
+      "sequence": 90,
+      "observedAt": "2027-03-15T09:20:00.000Z",
+      "receivedAt": "2027-03-15T09:20:05.000Z",
+      "payload": { "state": "reported", "pendingFacts": true }
+    },
+    {
+      "eventId": "B-EV-312",
+      "messageId": "B-MSG-ARR3-ACK",
+      "deviceId": "beishan-gw-02",
+      "type": "command_receipt",
+      "sequence": 21,
+      "observedAt": "2027-03-15T09:21:00.000Z",
+      "receivedAt": "2027-03-15T09:21:03.000Z",
+      "payload": { "arrangementId": "B-ARR3", "commandId": "CMD-B-ARR3", "result": "revoke-acknowledged" }
+    },
+    {
+      "eventId": "B-EV-199",
+      "messageId": "B-MSG-GW1-RECONNECT",
+      "deviceId": "beishan-gw-01",
+      "type": "gateway_reconnected",
+      "sequence": 90,
+      "observedAt": "2027-03-15T09:25:00.000Z",
+      "receivedAt": "2027-03-15T09:25:04.000Z",
+      "payload": { "state": "reported" }
+    },
+    {
+      "eventId": "B-EV-400",
+      "messageId": "B-MSG-MX-UNKNOWN",
+      "deviceId": "beishan-gw-01",
+      "type": "flow_increment",
+      "sequence": 30,
+      "observedAt": "2027-03-15T12:30:00.000Z",
+      "receivedAt": "2027-03-15T12:32:00.000Z",
+      "payload": { "meterId": "B-MX-unknown", "deltaM3": 3.0, "note": "未登记计量表的脉冲" }
+    },
+    {
+      "eventId": "B-EV-401",
+      "messageId": "B-MSG-M3-G2-1",
+      "deviceId": "beishan-gw-02",
+      "type": "flow_increment",
+      "sequence": 17,
+      "observedAt": "2027-03-15T08:50:00.000Z",
+      "receivedAt": "2027-03-16T08:05:00.000Z",
+      "payload": { "meterId": "B-M3", "valveId": "B-V3", "meterGeneration": "gen-2", "deltaM3": 1.5, "forwardedBy": "relay-overnight" }
+    }
+  ],
+  "notes": [
+    "本包为独立第二份资料：合作社、农户、地块、泵站、网关与事件均与案例 A 不同，运行同一套项目代码。",
+    "事件数组故意不按 observedAt 排序，且包含重复 messageId、跨日接收、换表代际、无水量消息与未知表计。",
+    "冲突在报告时点保持未缓解，用于验证‘保留冲突来源并限制后续安排’。",
+    "所有数据均为本地合成。"
+  ]
+}
